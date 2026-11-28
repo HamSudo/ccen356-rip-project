@@ -8,6 +8,7 @@ Where each item the course brief asks for is in this repository:
 
 | Brief item | Where |
 |---|---|
+| Written report | [`docs/Final-Report.pdf`](docs/Final-Report.pdf) (Word version: [`docs/Final-Report.docx`](docs/Final-Report.docx)) |
 | Python scripts (SSH, config push, routing tables, change analysis) | [`scripts/`](scripts/), with tests in [`tests/`](tests/) |
 | Configuration files (`.txt` exports from the routers and switches) | [`configs/exports/`](configs/exports/) |
 | RIP configuration as pasted and pushed | [`configs/source/`](configs/source/), [`configs/push/`](configs/push/) |
@@ -56,7 +57,7 @@ data/ping_logs/photos/  ping and traceroute photos, before/after each run
 data/console_logs/   PuTTY console session logs
 data/results.csv     results table, one row per run
 data/charts/         charts for the report
-docs/                course brief, Part 1 design (serial version), all-Ethernet design change, progress report
+docs/                final report (PDF and Word), course brief, Part 1 design (serial version), all-Ethernet design change, progress report
 topology/            topology diagram (topology.png) and rack/cabling photos
 ```
 
@@ -105,7 +106,7 @@ python scripts/push_config.py configs/push/timestamps.txt all    # ms timestamps
 python scripts/push_config.py configs/push/rip-LIB-R1.txt LIB-R1 # push the RIP block from Python
 python scripts/capture_rip_debug.py LIB-R1 --label T0-updates --duration 40
 python scripts/get_routes.py T0-baseline                         # snapshot -> data/snapshots/ + data/routes.csv
-python scripts/run_experiment.py T1 --run 1 --duration 120       # one test run (see the lab day plan)
+python scripts/run_experiment.py T1 --run 1 --duration 120       # one test run (steps in experiments.py)
 python scripts/compare_routes.py T1-run1-before T1-run1-after    # what changed
 python scripts/collect_results.py                                # data/results.csv + Markdown table
 python scripts/visualize.py                                      # data/charts/
