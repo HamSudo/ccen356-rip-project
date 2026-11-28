@@ -32,20 +32,16 @@ vlan 23
  exit
 !
 ! ---------- Router ports ----------
-! portfast on every router port: without it a port that comes back up
-! (T3 restore) waits 30 s in spanning-tree before forwarding, which
+! portfast on Fa0/8, the WAN port: without it the port, when it comes back up
+! (T3 restore), waits 30 s in spanning-tree before forwarding, which
 ! would be counted as RIP convergence time.
 interface FastEthernet0/7
  description Trunk to LAB-R3 G0/0
  switchport trunk encapsulation dot1q
- switchport trunk allowed vlan 23,30
  switchport mode trunk
- switchport nonegotiate
- spanning-tree portfast trunk
  exit
 interface FastEthernet0/8
  description WAN VLAN 23 - to TCH-R2 G0/1
- switchport mode access
  switchport access vlan 23
  spanning-tree portfast
  exit
@@ -53,9 +49,7 @@ interface FastEthernet0/8
 ! ---------- End devices ----------
 interface range FastEthernet0/1 - 6
  description Lab end devices and automation PC
- switchport mode access
  switchport access vlan 30
- spanning-tree portfast
  exit
 !
 ! ---------- Management IP (in the LAN VLAN) ----------

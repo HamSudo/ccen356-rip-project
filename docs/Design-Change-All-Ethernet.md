@@ -78,7 +78,7 @@ The lab switches are Catalyst 3560-8PCs (FastEthernet0/1 to 0/8, plus one Gigabi
 | SW-TCH | VLANs 20, 12 → TCH-R2 | VLAN 12 ← LIB-R1 G0/1 | Fa0/1–6, VLAN 20 | Vlan20 192.168.20.2 |
 | SW-LAB | VLANs 30, 23 → LAB-R3 | VLAN 23 ← TCH-R2 G0/1 | Fa0/1–6, VLAN 30 (Fa0/5 = AUTO-PC) | Vlan30 192.168.30.2 |
 
-Every port facing a router has `spanning-tree portfast` (`portfast trunk` on the trunks). Without it, a port that comes back up waits 30 s in spanning-tree before forwarding, and T4 would measure spanning-tree instead of RIP.
+Fa0/8, the WAN port that the neighbouring router's G0/1 plugs into, has `spanning-tree portfast`. Without it, when the port comes back up it waits 30 s in spanning-tree before forwarding, and T4 would measure spanning-tree instead of RIP.
 
 ## Cabling (9 router/switch cables, all straight-through)
 

@@ -31,20 +31,16 @@ vlan 12
  exit
 !
 ! ---------- Router ports ----------
-! portfast on every router port: without it a port that comes back up
-! (T4) waits 30 s in spanning-tree before forwarding, which would be
+! portfast on Fa0/8, the WAN port: without it the port, when it comes back up
+! (T4), waits 30 s in spanning-tree before forwarding, which would be
 ! counted as RIP convergence time.
 interface FastEthernet0/7
  description Trunk to TCH-R2 G0/0
  switchport trunk encapsulation dot1q
- switchport trunk allowed vlan 12,20
  switchport mode trunk
- switchport nonegotiate
- spanning-tree portfast trunk
  exit
 interface FastEthernet0/8
  description WAN VLAN 12 - to LIB-R1 G0/1
- switchport mode access
  switchport access vlan 12
  spanning-tree portfast
  exit
@@ -52,9 +48,7 @@ interface FastEthernet0/8
 ! ---------- End devices ----------
 interface range FastEthernet0/1 - 6
  description Teachers room end devices
- switchport mode access
  switchport access vlan 20
- spanning-tree portfast
  exit
 !
 ! ---------- Management IP (in the LAN VLAN) ----------
