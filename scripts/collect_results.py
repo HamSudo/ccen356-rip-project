@@ -9,7 +9,7 @@ per run to data/results.csv.
     python scripts/collect_results.py
     python scripts/collect_results.py --ping T1-run1=3 T1-run2=2
 
-Also prints the exact results table from the team plan (Run 1, Run 2, Run 3,
+Also prints the results table in the report's layout (Run 1, Run 2, Run 3,
 Average, Min, Max, Pings lost) so it can be pasted straight into Section 6a.
 """
 
@@ -254,7 +254,7 @@ def summarize_by_test(rows, field="debug_convergence_s", fallback="monitor_conve
 
 
 def format_markdown_table(rows):
-    """Return the Markdown table matching the team plan's Results table."""
+    """Return the Markdown table matching the report's results table (Section 6a)."""
     summary = summarize_by_test(rows)
     sim = any(v["simulated"] for v in summary.values())
     banner = "> **SIMULATED SAMPLE DATA — NOT FROM PHYSICAL ROUTERS**\n\n" if sim else ""

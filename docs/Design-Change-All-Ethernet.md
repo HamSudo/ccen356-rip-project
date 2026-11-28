@@ -150,8 +150,6 @@ Side effects:
 | 6b Analysis | The "one end only" effect is worth a sentence: on a switched link, a dead neighbour is only noticed via RIP's timers, which is the T5 situation. It's a real-world argument for BFD or a faster protocol |
 | 7 Limitations | The "Ethernet vs 64 kbps serial both count as 1 hop" example no longer applies to our build. Make the point in general terms: RIP ignores bandwidth |
 
-The Packet Tracer file (`topology/school-rip.pkt`) should be rebuilt the same way, with 2901s without the HWIC-2T and the same VLANs.
-
 ## Files changed for this design
 
 - `configs/source/*.txt`: all 6 paste-in configs
@@ -162,4 +160,3 @@ The Packet Tracer file (`topology/school-rip.pkt`) should be rebuilt the same wa
 - `scripts/experiments.py`: T1 to T4 operator steps; T2 now measured on LAB-R3
 - `scripts/visualize.py`: chart labels say "link down" instead of "serial down"
 - `tests/test_visualize_and_results.py`: T2's new definition
-- `docs/Lab-Day-Test-Plan.md`: the build, the checks and the test steps

@@ -2,6 +2,21 @@
 
 A three-room school network (Library, Teachers' room, Laboratory) on Cisco 2901 routers running RIPv2, with Python scripts that log into the routers over SSH, push configuration, snapshot the routing tables, and measure how long RIP takes to converge after a link fails. Built and tested on the lab hardware on 6 Nov 2026.
 
+## Deliverables
+
+Where each item the course brief asks for is in this repository:
+
+| Brief item | Where |
+|---|---|
+| Python scripts (SSH, config push, routing tables, change analysis) | [`scripts/`](scripts/), with tests in [`tests/`](tests/) |
+| Configuration files (`.txt` exports from the routers and switches) | [`configs/exports/`](configs/exports/) |
+| RIP configuration as pasted and pushed | [`configs/source/`](configs/source/), [`configs/push/`](configs/push/) |
+| Routing table snapshots (JSON and CSV) | [`data/snapshots/`](data/snapshots/), [`data/routes.csv`](data/routes.csv) |
+| RIP updates captured with `debug ip rip` | [`data/debug_logs/`](data/debug_logs/) |
+| Convergence results and charts | [`data/results.csv`](data/results.csv), [`data/charts/`](data/charts/) |
+| Topology diagram and build photos | [`topology/`](topology/) |
+| Documentation | this README, [`docs/Design-Change-All-Ethernet.md`](docs/Design-Change-All-Ethernet.md) and the [Part 1 design](docs/Part1-Network-Design-and-RIP-Configuration.pdf) |
+
 ## Network
 
 Three routers in a triangle, so every room has two paths to every other room. The brief asks for "Ethernet links and Serial links (where applicable)": the lab 2901s have only two onboard ports (G0/0, G0/1) and no serial modules, so serial was not applicable and **all links are Ethernet**. Each router's G0/0 is an 802.1Q trunk to its room switch, carrying the LAN and one WAN link as VLANs; each router's G0/1 goes to the next room's switch.
@@ -41,7 +56,7 @@ data/ping_logs/photos/  ping and traceroute photos, before/after each run
 data/console_logs/   PuTTY console session logs
 data/results.csv     results table, one row per run
 data/charts/         charts for the report
-docs/                design docs, lab day test plan, report section drafts, evidence guide, report tasks
+docs/                course brief, Part 1 design (serial version), all-Ethernet design change, progress report
 topology/            topology diagram (topology.png) and rack/cabling photos
 ```
 
@@ -96,7 +111,7 @@ python scripts/collect_results.py                                # data/results.
 python scripts/visualize.py                                      # data/charts/
 ```
 
-Files in `configs/push/` hold config-mode lines only (no `configure terminal` or `end`); `push_config.py` adds those itself. The step-by-step procedure used in the lab is [`docs/Lab-Day-Test-Plan.md`](docs/Lab-Day-Test-Plan.md).
+Files in `configs/push/` hold config-mode lines only (no `configure terminal` or `end`); `push_config.py` adds those itself.
 
 ## Link-failure tests
 
@@ -123,7 +138,7 @@ Convergence is measured on the measured router's own clock: from the first `RT: 
 | T4 Recovery (T1 link back up) | 17.56 | 20.41 | 27.96 | 21.98 | 0 |
 | T5 Silent failure (no updates) | 260.26 | 248.65 | 262.35 | 257.09 | 24 |
 
-Full per-run data: [`data/results.csv`](data/results.csv). Charts: [`data/charts/`](data/charts/). Which evidence goes in the report: [`docs/Report-Evidence-Guide.md`](docs/Report-Evidence-Guide.md). T1–T4 debug captures were recovered from the console logs after the capture folder was deleted mid-session; T2's figures come from the test runner's output (details in the evidence guide).
+Full per-run data: [`data/results.csv`](data/results.csv). Charts: [`data/charts/`](data/charts/). The capture folder was deleted mid-session: the T1, T3 and T4 debug captures were recovered from the console logs in [`data/console_logs/`](data/console_logs/), and T2's figures come from the test runner's printed output ([`data/debug_logs/runner_debug_lines_T1-T4.txt`](data/debug_logs/runner_debug_lines_T1-T4.txt)).
 
 ## Team
 
@@ -133,5 +148,3 @@ Full per-run data: [`data/results.csv`](data/results.csv). Charts: [`data/charts
 | Mouhamed | Python automation, repository, final report |
 | Zayed | Measurement, testing and visualisation |
 | Abdulrahman | Introduction, convergence analysis, RIP limitations, conclusion |
-
-Remaining report work per member: [`docs/Report-Tasks.md`](docs/Report-Tasks.md). The original [team plan](docs/Team-Plan-and-Technical-Guide-v3.pdf) was written for the serial design; the tests, commands and report tasks now follow the all-Ethernet design above.

@@ -1,10 +1,9 @@
 """
 experiments.py - the T0 to T5 test definitions in one place.
 
-Every value here comes from the team plan (v3), "Test plan" and "Handoff
-from Mouhamed": which router is measured, which route is watched, the
-metric it should end up with, and what the operator does to cause the
-failure. capture_rip_debug.py, monitor_convergence.py, run_experiment.py
+Every value here follows the test table in docs/Design-Change-All-Ethernet.md:
+which router is measured, which route is watched, the metric it should end
+up with, and what the operator does to cause the failure. capture_rip_debug.py, monitor_convergence.py, run_experiment.py
 and collect_results.py all read this file, so a change is made once.
 
     from experiments import EXPERIMENTS, get_experiment
