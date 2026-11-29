@@ -16,7 +16,7 @@ Where each item the course brief asks for is in this repository:
 | RIP updates captured with `debug ip rip` | [`data/debug_logs/`](data/debug_logs/) |
 | Convergence results and charts | [`data/results.csv`](data/results.csv), [`data/charts/`](data/charts/) |
 | Topology diagram and build photos | [`topology/`](topology/) |
-| Documentation | this README, [`docs/Design-Change-All-Ethernet.md`](docs/Design-Change-All-Ethernet.md) and the [Part 1 design](docs/Part1-Network-Design-and-RIP-Configuration.pdf) |
+| Documentation | this README and the report, [`docs/Final-Report.pdf`](docs/Final-Report.pdf) |
 
 ## Network
 
@@ -38,7 +38,7 @@ graph TD
 | TCH-R2 | G0/0.20 192.168.20.1/24 | G0/0.12 to LIB-R1 G0/1; G0/1 to LAB-R3 G0/0.23 |
 | LAB-R3 | G0/0.30 192.168.30.1/24 | G0/0.23 to TCH-R2 G0/1; G0/1 to LIB-R1 G0/0.13 |
 
-Each router runs `router rip`, `version 2`, `no auto-summary`, network statements for 10.0.0.0 and its LAN, with the LAN subinterface passive. Each room has a Catalyst 3560-8PC switch (PCs on Fa0/1–6, router trunk on Fa0/7, the neighbour router's WAN link on Fa0/8); the IP plan assigns PCs, laptops and a printer per room. Design, cabling and expected routing tables: [`docs/Design-Change-All-Ethernet.md`](docs/Design-Change-All-Ethernet.md), which updates the original [Part 1 design](docs/Part1-Network-Design-and-RIP-Configuration.pdf) (serial version) for the lab hardware.
+Each router runs `router rip`, `version 2`, `no auto-summary`, network statements for 10.0.0.0 and its LAN, with the LAN subinterface passive. Each room has a Catalyst 3560-8PC switch (PCs on Fa0/1–6, router trunk on Fa0/7, the neighbour router's WAN link on Fa0/8); the IP plan assigns PCs, laptops and a printer per room. Design, cabling and routing tables: Sections 2 to 4 of [`docs/Final-Report.pdf`](docs/Final-Report.pdf).
 
 ## Repository layout
 
@@ -57,7 +57,7 @@ data/ping_logs/photos/  ping and traceroute photos, before/after each run
 data/console_logs/   PuTTY console session logs
 data/results.csv     results table, one row per run
 data/charts/         charts for the report
-docs/                final report (PDF and Word), course brief, Part 1 design (serial version), all-Ethernet design change, progress report
+docs/                final report (PDF and Word), course brief
 topology/            topology diagram (topology.png) and rack/cabling photos
 ```
 

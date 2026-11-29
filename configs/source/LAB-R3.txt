@@ -9,7 +9,7 @@
 ! in configs/exports/. Lines starting with '!' are comments, so the whole
 ! file can still be pasted into the CLI.
 !
-! Port plan (see docs/Design-Change-All-Ethernet.md):
+! Port plan (see docs/Final-Report.pdf, Section 2):
 !   G0/0    802.1Q trunk to SW-LAB Fa0/7
 !     .30   VLAN 30  Laboratory LAN       192.168.30.1/24
 !     .23   VLAN 23  WAN to TCH-R2 G0/1   10.0.23.2/30 (via SW-LAB)

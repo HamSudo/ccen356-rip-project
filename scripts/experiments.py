@@ -1,7 +1,7 @@
 """
 experiments.py - the T0 to T5 test definitions in one place.
 
-Every value here follows the test table in docs/Design-Change-All-Ethernet.md:
+Every value here follows the test table in docs/Final-Report.pdf (Table 6a.1):
 which router is measured, which route is watched, the metric it should end
 up with, and what the operator does to cause the failure. capture_rip_debug.py, monitor_convergence.py, run_experiment.py
 and collect_results.py all read this file, so a change is made once.
@@ -40,7 +40,7 @@ EXPERIMENTS = {
         action=("Nothing to do: all links up. Snapshot every router.",),
         notes=("Every remote LAN should be at metric 1 on every router.",),
     ),
-    # All-Ethernet design (docs/Design-Change-All-Ethernet.md): each WAN link
+    # All-Ethernet design (docs/Final-Report.pdf, Section 2): each WAN link
     # runs through a switch, so one end is a physical port and the other a
     # subinterface. The measured router's end is always the physical port,
     # because only a physical port logs the %LINK line the debug parser
